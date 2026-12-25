@@ -43,8 +43,7 @@ To stop the server, press Ctrl+C.
 
 | Problem | What to do |
 |---|---|
-| "The atlas did not load" | Don't open `index.html` directly. Start the server and use the http://localhost address. |
-| Stuck on "Loading the brain model…" | Check the internet connection, and that nothing blocks `cdn.jsdelivr.net`. |
+| "The atlas did not load" | Don't open `index.html` directly: start the server and use the http://localhost address. If you did, check the internet connection, and that nothing blocks `cdn.jsdelivr.net`. |
 | "This browser could not start WebGL" | Turn on hardware acceleration in the browser settings, or try another browser. |
 | "Address already in use" | Use another port, such as `python3 -m http.server 8080`, and open that port instead. |
 
