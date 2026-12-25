@@ -3,6 +3,10 @@ A web application that maps brain regions to academic papers that are pertinent 
 
 An interactive 3D brain linked to a table of brain regions. Click a row to light up that region, or click the brain to find its row. The long-term goal is to index research findings by brain region.
 
+**[Open the live prototype](https://emiliacrustelia.github.io/brain-atlas/)**
+
+GitHub Pages publishes it from `main`, so anything merged there goes live within a few minutes.
+
 ## Running the application
 
 _Current as of version 0.0.1. Update this section whenever the setup changes._
