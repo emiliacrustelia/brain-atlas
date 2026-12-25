@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brain region atlas</title>
+<meta name="description" content="Interactive 3D human brain atlas: click a region in the table to light it up on the brain.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<section id="stage" aria-label="3D brain">
+  <div id="load" role="status">Loading the brain model…</div>
+  <div id="info"><h1 id="nm"></h1><p id="meta" aria-live="polite"></p><p id="ol"></p><div id="over"></div></div>
+  <div id="tools">
+    <button data-v="L">Left</button><button data-v="R">Right</button><button data-v="T">Top</button><button data-v="B">Underside</button><button data-v="F">Front</button><button data-v="P">Back</button>
+    <button id="ghost" aria-pressed="false">See-through</button><button id="tint" aria-pressed="false">Color all regions</button>
+  </div>
+</section>
+<section id="side" aria-label="Region table">
+  <div id="head">
+    <div id="tabs"><button data-a="dk" aria-pressed="true">Region MNI map</button><button data-a="jb" aria-pressed="false">Julich-Brain areas</button></div>
+    <div id="filter"><input id="q" type="search" placeholder="Search by region or ID" aria-label="Search regions"><select id="hemi" aria-label="Side"><option value="">Both sides</option><option value="L">Left</option><option value="R">Right</option></select></div>
+    <p id="count"></p>
+  </div>
+  <div id="list"><table><thead><tr><th><button data-s="n">Region</button></th><th><button data-s="s">Side</button></th><th class="num"><button data-s="x">MNI x, y, z</button></th><th class="num"><button data-s="z" id="szh">Volume</button></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <details><summary>Sources and accuracy</summary>
+    <p>Cortex: the fsaverage5 average brain surface, placed in MNI152 space and smoothed in Blender. It is an average of many people, so its folds are softer than one person’s.</p>
+    <p>Region MNI map: Desikan-Killiany regions. Coordinates and volumes are the ones in region_mni_map.csv.</p>
+    <p>Julich-Brain areas: version 2.9 (Amunts et al., Science 2020, <a href="https://doi.org/10.1126/science.abb4588">doi:10.1126/science.abb4588</a>), using the most probable area at each point, by way of the ggsegJulich package. “GapMap” areas are parts of the cortex not yet mapped in detail. Licensed CC BY-NC-SA 4.0: credit the authors, non-commercial use only. See ATTRIBUTION.md.</p>
+    <p>Julich-Brain coordinates were derived from this model. Expect errors of a few millimeters: cortical areas differed from an independent MNI version by a median of 3.5 mm in a 14-area check, and deep structures were aligned by best fit.</p>
+    <p>For research and teaching, not for clinical decisions.</p>
+  </details>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
